@@ -454,7 +454,7 @@ static void ResetSessionState(bool masterMode)
 // Returns:
 //   0 - cache is ready (missing store, DPAPI mode, or already unlocked)
 //   1 - store needs the master password to unlock
-//  -1 - internal error (unresolvable path)
+//  -1 - internal error (unresolvable path, or the file cannot be read)
 static int LoadStoreToCache()
 {
   FString path;
@@ -469,9 +469,10 @@ static int LoadStoreToCache()
   CByteBuffer fileData;
   if (!LoadFileToBuffer(path, fileData))
   {
-    QuarantineStore(path);
-    ResetSessionState(false);
-    return 0;
+    // Transient I/O failure (file locked by an AV/sync tool, read error):
+    // keep the store in place and fail soft; callers fall back to manual
+    // password entry and the next load tries again.
+    return -1;
   }
   CStoreHeader h;
   if (!ParseStore(fileData, fileData.Size(), h))
