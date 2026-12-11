@@ -104,7 +104,13 @@ struct CPasswordTestCallback:
 };
 
 // Runs a single-item test extraction with each saved password (MRU order).
-// On success sets foundPassword and returns true.
+// On success sets foundPassword and returns true. Only encrypted items
+// below a size limit are tested: test-extracting a large item would block
+// the UI for a long time, so in that case the user enters the password
+// manually at the first extraction instead. The limit applies to the
+// uncompressed item size; solid archives may still test-read more data.
+static const UInt64 kMaxPasswordTestSize = 4 * 1024 * 1024;
+
 static bool TestSavedPasswords(
     IFolderFolder *folder,
     const UStringVector &savedPasswords,
@@ -143,6 +149,8 @@ static bool TestSavedPasswords(
       continue;
     hasEncrypted = true;
     if (archive->GetProperty(k, kpidSize, &prop) != S_OK || prop.vt != VT_UI8)
+      continue;
+    if (prop.uhVal.QuadPart >= kMaxPasswordTestSize)
       continue;
     if (prop.uhVal.QuadPart < bestSize)
     {
