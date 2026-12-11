@@ -7,10 +7,24 @@
 
 #include "../../../Common/IntToString.h"
 
+#include "resourceGui.h"
+#include "LangUtils.h"
+
 #include "PasswordMasterDialog.h"
 #include "PasswordStore.h"
 
 using namespace NWindows;
+
+#ifdef LANG
+static const UInt32 kLangIDs[] =
+{
+  IDX_PM_SHOWPLAIN,
+  IDB_PM_REMOVE,
+  IDB_PM_CLEARALL,
+  IDB_PM_CHANGEMASTER,
+  IDB_PM_LOCK
+};
+#endif
 
 bool CPasswordManagerDialog::EnsureUnlocked()
 {
@@ -31,7 +45,7 @@ bool CPasswordManagerDialog::EnsureUnlocked()
       return false;
     if (NPasswordStore::Unlock(dialog.Password))
       return true;
-    ::MessageBoxW(*this, L"Wrong master password.", L"NanaZip", MB_ICONWARNING);
+    ::MessageBoxW(*this, LangString(IDS_PM_WRONG_MASTER).Ptr(), L"NanaZip", MB_ICONWARNING);
   }
 }
 
@@ -58,6 +72,10 @@ void CPasswordManagerDialog::ReloadList()
 
 bool CPasswordManagerDialog::OnInit()
 {
+  #ifdef LANG
+  LangSetWindowText(*this, IDD_PASSWORD_MANAGER);
+  LangSetDlgItems(*this, kLangIDs, ARRAY_SIZE(kLangIDs));
+  #endif
   if (!EnsureUnlocked())
   {
     End(IDCANCEL);
@@ -67,8 +85,8 @@ bool CPasswordManagerDialog::OnInit()
   _list.Attach(GetItem(IDL_PM_LIST));
   _list.SetUnicodeFormat();
 
-  _list.InsertColumn(0, L"#", 30);
-  _list.InsertColumn(1, L"Password", 380);
+  _list.InsertColumn(0, LangString(IDS_PM_COL_INDEX).Ptr(), 30);
+  _list.InsertColumn(1, LangString(IDS_PM_COL_PASSWORD).Ptr(), 380);
 
   CheckButton(IDX_PM_SHOWPLAIN, _showPlain);
 
@@ -131,7 +149,7 @@ bool CPasswordManagerDialog::OnButtonClicked(int buttonID, HWND buttonHWND)
   }
   if (buttonID == IDB_PM_CLEARALL)
   {
-    if (::MessageBoxW(*this, L"Delete all saved passwords?", L"NanaZip",
+    if (::MessageBoxW(*this, LangString(IDS_PM_DELETE_ALL).Ptr(), L"NanaZip",
           MB_OKCANCEL | MB_ICONWARNING) == IDOK)
     {
       if (NPasswordStore::ClearPasswords())
@@ -146,7 +164,7 @@ bool CPasswordManagerDialog::OnButtonClicked(int buttonID, HWND buttonHWND)
     if (dialog.Create(*this) == IDOK)
     {
       if (!NPasswordStore::ChangeMasterPassword(dialog.Password))
-        ::MessageBoxW(*this, L"Cannot write the password store.", L"NanaZip", MB_ICONWARNING);
+        ::MessageBoxW(*this, LangString(IDS_PM_WRITE_ERROR).Ptr(), L"NanaZip", MB_ICONWARNING);
     }
     return true;
   }

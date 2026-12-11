@@ -932,6 +932,69 @@ Do you want to update it in the archive?</value>
   <data name="Resource3807" xml:space="preserve">
     <value>Password</value>
   </data>
+  <data name="Resource3808" xml:space="preserve">
+    <value>&amp;Remember password</value>
+  </data>
+  <data name="Resource3809" xml:space="preserve">
+    <value>&amp;Manage...</value>
+  </data>
+  <data name="Resource3812" xml:space="preserve">
+    <value>&amp;Confirm password:</value>
+  </data>
+  <data name="Resource3813" xml:space="preserve">
+    <value>&amp;Show password</value>
+  </data>
+  <data name="Resource3814" xml:space="preserve">
+    <value>&amp;Password:</value>
+  </data>
+  <data name="Resource3820" xml:space="preserve">
+    <value>NanaZip: Saved passwords</value>
+  </data>
+  <data name="Resource3821" xml:space="preserve">
+    <value>Show &amp;passwords</value>
+  </data>
+  <data name="Resource3822" xml:space="preserve">
+    <value>&amp;Remove</value>
+  </data>
+  <data name="Resource3823" xml:space="preserve">
+    <value>&amp;Clear all</value>
+  </data>
+  <data name="Resource3824" xml:space="preserve">
+    <value>&amp;Master...</value>
+  </data>
+  <data name="Resource3825" xml:space="preserve">
+    <value>&amp;Lock</value>
+  </data>
+  <data name="Resource3830" xml:space="preserve">
+    <value>Unlock password store</value>
+  </data>
+  <data name="Resource3831" xml:space="preserve">
+    <value>Enter the master password to unlock the saved archive passwords.</value>
+  </data>
+  <data name="Resource3832" xml:space="preserve">
+    <value>Set master password</value>
+  </data>
+  <data name="Resource3833" xml:space="preserve">
+    <value>Protect the saved passwords with a master password. Leave empty to use the current Windows user account instead. A lost master password cannot be recovered.</value>
+  </data>
+  <data name="Resource3834" xml:space="preserve">
+    <value>Passwords do not match.</value>
+  </data>
+  <data name="Resource3835" xml:space="preserve">
+    <value>Wrong master password.</value>
+  </data>
+  <data name="Resource3836" xml:space="preserve">
+    <value>Delete all saved passwords?</value>
+  </data>
+  <data name="Resource3837" xml:space="preserve">
+    <value>Cannot write the password store.</value>
+  </data>
+  <data name="Resource3838" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Resource3839" xml:space="preserve">
+    <value>Password</value>
+  </data>
   <data name="Resource3900" xml:space="preserve">
     <value>Elapsed time:</value>
   </data>

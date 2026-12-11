@@ -5,6 +5,18 @@
 // **************** NanaZip Modification Start ****************
 #include "PasswordMasterDialog.h"
 
+#include "LangUtils.h"
+#include "resourceGui.h"
+
+#ifdef LANG
+static const UInt32 kLangIDs[] =
+{
+  IDT_PM_PASSWORD_ENTER,
+  IDT_PM_PASSWORD2,
+  IDX_PM_SHOW
+};
+#endif
+
 void CPasswordMasterDialog::ReadControls()
 {
   _passwordEdit.GetText(Password);
@@ -19,21 +31,20 @@ void CPasswordMasterDialog::SetTextSpec()
 
 bool CPasswordMasterDialog::OnInit()
 {
+  #ifdef LANG
+  LangSetDlgItems(*this, kLangIDs, ARRAY_SIZE(kLangIDs));
+  #endif
   if (Mode == kUnlock)
   {
-    SetText(L"Unlock password store");
-    SetItemText(IDT_PM_INFO,
-        L"Enter the master password to unlock the saved archive passwords.");
+    SetText(LangString(IDS_PM_UNLOCK_TITLE).Ptr());
+    SetItemText(IDT_PM_INFO, LangString(IDS_PM_UNLOCK_INFO).Ptr());
     ShowItem_Bool(IDT_PM_PASSWORD2, false);
     ShowItem_Bool(IDE_PM_PASSWORD2, false);
   }
   else
   {
-    SetText(L"Set master password");
-    SetItemText(IDT_PM_INFO,
-        L"Protect the saved passwords with a master password. Leave empty "
-        L"to use the current Windows user account instead. A lost master "
-        L"password cannot be recovered.");
+    SetText(LangString(IDS_PM_SET_TITLE).Ptr());
+    SetItemText(IDT_PM_INFO, LangString(IDS_PM_SET_INFO).Ptr());
   }
   _passwordEdit.Attach(GetItem(IDE_PM_PASSWORD));
   _password2Edit.Attach(GetItem(IDE_PM_PASSWORD2));
@@ -62,7 +73,7 @@ void CPasswordMasterDialog::OnOK()
     _password2Edit.GetText(password2);
     if (password2 != Password)
     {
-      ::MessageBoxW(*this, L"Passwords do not match.", L"NanaZip", MB_ICONWARNING);
+      ::MessageBoxW(*this, LangString(IDS_PM_MISMATCH).Ptr(), L"NanaZip", MB_ICONWARNING);
       return;
     }
   }

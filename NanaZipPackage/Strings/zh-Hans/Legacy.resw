@@ -932,6 +932,69 @@
   <data name="Resource3807" xml:space="preserve">
     <value>密码</value>
   </data>
+  <data name="Resource3808" xml:space="preserve">
+    <value>记住密码(&amp;R)</value>
+  </data>
+  <data name="Resource3809" xml:space="preserve">
+    <value>管理(&amp;M)...</value>
+  </data>
+  <data name="Resource3812" xml:space="preserve">
+    <value>确认密码(&amp;C):</value>
+  </data>
+  <data name="Resource3813" xml:space="preserve">
+    <value>显示密码(&amp;S)</value>
+  </data>
+  <data name="Resource3814" xml:space="preserve">
+    <value>密码(&amp;P):</value>
+  </data>
+  <data name="Resource3820" xml:space="preserve">
+    <value>NanaZip：已保存的密码</value>
+  </data>
+  <data name="Resource3821" xml:space="preserve">
+    <value>显示密码(&amp;P)</value>
+  </data>
+  <data name="Resource3822" xml:space="preserve">
+    <value>删除(&amp;R)</value>
+  </data>
+  <data name="Resource3823" xml:space="preserve">
+    <value>全部清除(&amp;C)</value>
+  </data>
+  <data name="Resource3824" xml:space="preserve">
+    <value>主密码(&amp;M)...</value>
+  </data>
+  <data name="Resource3825" xml:space="preserve">
+    <value>锁定(&amp;L)</value>
+  </data>
+  <data name="Resource3830" xml:space="preserve">
+    <value>解锁密码库</value>
+  </data>
+  <data name="Resource3831" xml:space="preserve">
+    <value>输入主密码以解锁已保存的压缩包密码。</value>
+  </data>
+  <data name="Resource3832" xml:space="preserve">
+    <value>设置主密码</value>
+  </data>
+  <data name="Resource3833" xml:space="preserve">
+    <value>用主密码保护已保存的密码。留空则改用当前 Windows 用户账户保护。主密码丢失后无法找回。</value>
+  </data>
+  <data name="Resource3834" xml:space="preserve">
+    <value>两次输入的密码不一致。</value>
+  </data>
+  <data name="Resource3835" xml:space="preserve">
+    <value>主密码错误。</value>
+  </data>
+  <data name="Resource3836" xml:space="preserve">
+    <value>确定删除所有已保存的密码吗？</value>
+  </data>
+  <data name="Resource3837" xml:space="preserve">
+    <value>无法写入密码库。</value>
+  </data>
+  <data name="Resource3838" xml:space="preserve">
+    <value>序号</value>
+  </data>
+  <data name="Resource3839" xml:space="preserve">
+    <value>密码</value>
+  </data>
   <data name="Resource3900" xml:space="preserve">
     <value>已用时间：</value>
   </data>
